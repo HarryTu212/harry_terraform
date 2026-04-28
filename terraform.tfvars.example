@@ -1,0 +1,39 @@
+region            = "cn-hangzhou"
+availability_zone = "cn-hangzhou-h"
+
+instance_name = "demo-ecs"
+host_name     = "demo-ecs"
+image_id      = "aliyun_3_x64_20G_alibase_20240228.vhd"
+instance_type = "ecs.g7.large"
+
+vswitch_id          = "vsw-xxxxxxxxxxxxxxxxx"
+vpc_id              = null
+security_group_ids  = ["sg-xxxxxxxxxxxxxxxxx"]
+private_ip          = null
+internet_charge_type = "PayByTraffic"
+internet_max_bandwidth_out = 10
+
+instance_charge_type = "PostPaid"
+period               = null
+period_unit          = "Month"
+
+system_disk_category          = "cloud_essd"
+system_disk_size              = 40
+system_disk_performance_level = "PL1"
+
+key_name       = null
+login_username = "root"
+password       = "ChangeMe_123456!"
+user_data = null
+install_docker_engine = true
+
+desired_status      = "Running"
+stopped_mode        = "KeepCharging"
+operator_type       = "upgrade"
+deletion_protection = false
+force_delete        = false
+
+tags = {
+  env     = "dev"
+  project = "ecs-manager"
+}

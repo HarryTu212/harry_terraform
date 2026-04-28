@@ -1,0 +1,136 @@
+{
+  "spec_templates": [
+    {
+      "name": "standard-test",
+      "description": "容器环境",
+      "values": {
+        "instance_type": "ecs.c9i.large",
+        "system_disk_category": "cloud_essd",
+        "system_disk_size": 80,
+        "system_disk_performance_level": "PL0",
+        "internet_max_bandwidth_out": 5,
+        "image_id": "centos_7_9_x64_20G_alibase_20240628.vhd",
+        "security_group_ids": [
+          "sg-2vc7cpzxd0a2v3cr5awy"
+        ],
+        "internet_charge_type": "PayByTraffic",
+        "instance_charge_type": "PostPaid",
+        "install_docker_engine": true,
+        "desired_status": "Running",
+        "stopped_mode": "KeepCharging",
+        "tags": {
+          "role": "docker"
+        }
+      }
+    },
+    {
+      "name": "web-basic",
+      "description": "轻量应用、测试环境或小型 Web 服务",
+      "values": {
+        "instance_type": "ecs.g7.large",
+        "system_disk_category": "cloud_essd",
+        "system_disk_size": 40,
+        "internet_max_bandwidth_out": 5,
+        "install_docker_engine": true,
+        "desired_status": "Running",
+        "stopped_mode": "KeepCharging",
+        "tags": {
+          "role": "web"
+        }
+      }
+    },
+    {
+      "name": "app-standard",
+      "description": "常规业务应用，适合中等负载",
+      "values": {
+        "instance_type": "ecs.g7.xlarge",
+        "system_disk_category": "cloud_essd",
+        "system_disk_size": 80,
+        "internet_max_bandwidth_out": 10,
+        "install_docker_engine": true,
+        "desired_status": "Running",
+        "stopped_mode": "KeepCharging",
+        "tags": {
+          "role": "app"
+        }
+      }
+    },
+    {
+      "name": "batch-economy",
+      "description": "批处理、临时任务或成本优先场景",
+      "values": {
+        "instance_type": "ecs.c7.large",
+        "system_disk_category": "cloud_essd",
+        "system_disk_size": 40,
+        "internet_max_bandwidth_out": 1,
+        "install_docker_engine": true,
+        "desired_status": "Stopped",
+        "stopped_mode": "StopCharging",
+        "tags": {
+          "role": "batch"
+        }
+      }
+    }
+  ],
+  "environment_templates": [
+    {
+      "name": "chengdu-dev",
+      "description": "成都测试环境",
+      "values": {
+        "region": "cn-chengdu",
+        "availability_zone": "cn-chengdu-a",
+        "vswitch_id": "vsw-2vch2jxyrob1xin60agi8",
+        "image_id": "centos_7_9_x64_20G_alibase_20240628.vhd",
+        "security_group_ids": [
+          "sg-2vc7cpzxd0a2v3cr5awy"
+        ],
+        "key_name": null,
+        "login_username": "root",
+        "password": "ChangeMe_123456!",
+        "tags": {
+          "env": "dev"
+        }
+      }
+    },
+    {
+      "name": "hangzhou-dev",
+      "description": "杭州开发环境",
+      "values": {
+        "region": "cn-hangzhou",
+        "availability_zone": "cn-hangzhou-h",
+        "vpc_id": "vpc-xxxxxxxxxxxxxxxxx",
+        "image_id": "centos_7_9_x64_20G_alibase_20240628.vhd",
+        "vswitch_id": "vsw-2vch2jxyrob1xin60agi8",
+        "security_group_ids": [
+          "sg-xxxxxxxxxxxxxxxxx"
+        ],
+        "key_name": null,
+        "login_username": "root",
+        "password": "ChangeMe_123456!",
+        "tags": {
+          "env": "dev"
+        }
+      }
+    },
+    {
+      "name": "beijing-test",
+      "description": "北京测试环境",
+      "values": {
+        "region": "cn-beijing",
+        "availability_zone": "cn-beijing-k",
+        "vpc_id": "vpc-yyyyyyyyyyyyyyyyy",
+        "image_id": "centos_7_9_x64_20G_alibase_20240628.vhd",
+        "vswitch_id": "vsw-yyyyyyyyyyyyyyyyy",
+        "security_group_ids": [
+          "sg-yyyyyyyyyyyyyyyyy"
+        ],
+        "key_name": null,
+        "login_username": "root",
+        "password": "ChangeMe_123456!",
+        "tags": {
+          "env": "test"
+        }
+      }
+    }
+  ]
+}
